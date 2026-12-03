@@ -182,8 +182,8 @@ maybe_encrypted(I, AllProperties, Len, Data) ->
 %% @private
 %%------------------------------------------------------------------------------
 response(I, Len, Rest) ->
-    <<Head:2/binary, Sum1:8/signed, Tail:Len/binary, Sum2:8/signed>> = Rest,
-    case has_integrity(Head, Sum1) andalso has_integrity(Tail, Sum2) of
+    <<Head:2/binary, Sum1:8/signed, Tail:Len/binary, Sum2:8/signed, Pad/binary>> = Rest,
+    case (Pad =:= <<0>> orelse Pad =:= <<>>) andalso has_integrity(Head, Sum1) andalso has_integrity(Tail, Sum2) of
         true ->
             lan(I, Head, Tail);
         false ->
